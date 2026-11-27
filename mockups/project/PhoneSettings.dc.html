@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ER Clock phone · Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:0.8}
+</style>
+</helmet>
+<div style="width: 390px; height: 1100px; box-sizing: border-box; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px; background: {{t.bg}}; color: {{t.text}}; font-family: Inter, system-ui, sans-serif; letter-spacing: -0.01em">
+  <div style="display: flex; justify-content: space-between; align-items: center; height: 44px">
+    <span style="font-size: 18px; font-weight: 500">ER Clock</span>
+    <span style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{t.input}}; font-size: 13px; color: {{t.dim}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{t.text}}"></span>G2 connected</span>
+  </div>
+  <h1 style="margin: 0 0 8px; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">Settings</h1>
+
+  <h2 style="margin: 4px 0 0; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.dim}}">Pomodoro defaults</h2>
+  <section style="display: flex; flex-direction: column; padding: 4px 16px; border-radius: 16px; background: {{t.surface}}">
+    <sc-for list="{{steppers}}" as="s" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 12px; height: 60px; border-top: {{s.sep}}">
+        <span style="flex-grow: 1; font-size: 16px">{{s.label}}</span>
+        <button type="button" aria-label="{{s.minus}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 20px Inter, sans-serif">−</button>
+        <span style="min-width: 64px; text-align: center; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{s.value}}</span>
+        <button type="button" aria-label="{{s.plus}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 20px Inter, sans-serif">+</button>
+      </div>
+    </sc-for>
+  </section>
+
+  <h2 style="margin: 12px 0 0; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.dim}}">Glasses</h2>
+  <section style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: {{t.surface}}">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 16px">Corner status brightness</span>
+      <span style="font-size: 13px; color: {{t.dim}}; letter-spacing: 0">How bright the clock and timers are in the top-right corner.</span>
+    </div>
+    <div role="radiogroup" aria-label="Corner status brightness" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 22px; background: {{t.input}}">
+      <sc-for list="{{levels}}" as="l" hint-placeholder-count="5">
+        <button type="button" role="radio" aria-checked="{{l.checked}}" style="height: 36px; border-radius: 18px; border: 0; background: {{l.bg}}; color: {{l.color}}; font: 600 15px Inter, sans-serif">{{l.n}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid {{t.line}}">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px">Lap highlight</span>
+        <span style="font-size: 13px; color: {{t.dim}}; letter-spacing: 0">How long a new lap stays on the lenses.</span>
+      </div>
+      <button type="button" aria-label="Shorter" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 20px Inter, sans-serif">−</button>
+      <span style="min-width: 36px; text-align: center; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">3 s</span>
+      <button type="button" aria-label="Longer" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 20px Inter, sans-serif">+</button>
+    </div>
+  </section>
+
+  <h2 style="margin: 12px 0 0; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.dim}}">Gestures</h2>
+  <section style="display: flex; flex-direction: column; padding: 4px 16px; border-radius: 16px; background: {{t.surface}}">
+    <sc-for list="{{gestures}}" as="g" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: {{g.sep}}">
+        <span style="width: 104px; flex-shrink: 0; font-size: 15px; font-weight: 600">{{g.k}}</span>
+        <span style="font-size: 13px; color: {{t.dim}}; letter-spacing: 0">{{g.v}}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <p style="margin: 4px 0 0; font-size: 13px; line-height: 19px; color: {{t.dim}}; letter-spacing: 0">Alarms are visual only: the G2 has no speaker or vibration. Timers run in this app, so they keep going with your phone locked, but stop if you close ER Clock.</p>
+
+  <nav style="margin-top: auto; display: flex; height: 76px; border-top: 1px solid {{t.line}}; margin-left: -20px; margin-right: -20px; background: {{t.bg}}">
+    <a href="PhoneActive.dc.html" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 500; color: {{t.dim}}">Active</a>
+    <a href="PhoneSettings.dc.html" aria-current="page" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 600; color: {{t.text}}">Settings</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = !!this.props.dark;
+    const t = dark
+      ? { bg: '#111111', surface: '#1A1A1A', text: '#FFFFFF', dim: '#8A8A8A', input: 'rgba(255,255,255,0.08)', line: 'rgba(255,255,255,0.16)' }
+      : { bg: '#FFFFFF', surface: '#EEEEEE', text: '#232323', dim: '#636363', input: 'rgba(35,35,35,0.08)', line: 'rgba(35,35,35,0.16)' };
+    const sep = (i) => (i ? '1px solid ' + t.line : '0 solid transparent');
+    const steppers = [['Work', '25 min'], ['Break', '5 min'], ['Cycles', '4']].map((s, i) => ({
+      label: s[0], value: s[1], sep: sep(i), minus: 'Decrease ' + s[0].toLowerCase(), plus: 'Increase ' + s[0].toLowerCase(),
+    }));
+    const levels = [0, 1, 2, 3, 4].map((n) => ({
+      n: String(n), checked: n === 2 ? 'true' : 'false',
+      bg: n === 2 ? '#FEF991' : 'transparent', color: n === 2 ? '#232323' : t.text,
+    }));
+    const gestures = [
+      ['Swipe ▲ ▼', 'Change a value or move through a list'],
+      ['Tap', 'Next step · pause stopwatch · dismiss alert'],
+      ['Double tap', 'Back one step · main menu · exit'],
+      ['Menu gesture', 'New countdown, lap, cancel and more'],
+    ].map((g, i) => ({ k: g[0], v: g[1], sep: sep(i) }));
+    return { t, steppers, levels, gestures };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ER Clock · storyboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FEF991}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1904px; height: 2760px; box-sizing: border-box; padding: 48px; background: #0F0F0F; color: #EDEDED; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Todas las pantallas de las gafas, a tamaño real (576×288)</h1>
+    <p style="margin: 0; font-size: 14px; color: #A3A3A3">Cada pantalla usa los mismos contenedores que el prototipo. Activa «Container map» en Tweaks para ver id, nombre, tipo, brillo (tc) y qué contenedor recibe los gestos.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: 40px">
+    <sc-for list="{{scenes}}" as="s" hint-placeholder-count="6">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="width: 576px; height: 288px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px #2E2E2E">
+          <dc-import name="Main" scene="{{s.id}}" show-containers="{{s.map}}" hint-size="576px,288px"></dc-import>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; gap: 10px; align-items: baseline">
+            <span style="font-size: 12px; font-weight: 600; color: #FEF991; font-variant-numeric: tabular-nums">{{s.num}}</span>
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">{{s.title}}</h2>
+          </div>
+          <p style="margin: 0; font-size: 13px; line-height: 19px; color: #A3A3A3">{{s.note}}</p>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showContainers":{"editor":"boolean","default":false},"$preview":{"width":1904,"height":2760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const map = !!this.props.showContainers;
+    const S = [
+      ['root', 'Menú inicial', 'Lista nativa con 40 px por fila. Swipe mueve la selección y Tap entra. Double tap abre el diálogo de salida del sistema. Arriba a la derecha, la hora y los timers activos.'],
+      ['alarm-h', 'Alarma · horas', 'El campo activo lleva borde y flechas ▲▼. Swipe cambia el valor de 00 a 23 y da la vuelta. Tap pasa a los minutos. Double tap vuelve al menú.'],
+      ['alarm-m', 'Alarma · minutos', 'Valores de 00 a 59. Double tap vuelve a las horas.'],
+      ['alarm-go', 'Alarma · confirmar', 'Último paso: Tap en Start crea la alarma y deja la pantalla vacía. Si la hora ya ha pasado hoy, salta a mañana.'],
+      ['cd-s', 'Cuenta atrás · H → M → S', 'Mismo patrón con tres campos (8 contenedores, el máximo de texto). Con 00:00:00 el botón Start pide poner un tiempo.'],
+      ['pomo-w', 'Pomodoro · ajustes', 'Trabajo, descanso y ciclos. Valores por defecto 25 / 5 / 4, editables en la app del móvil.'],
+      ['idle', 'En marcha · bloque de estado', 'El resto queda transparente (negro = apagado). Un contenedor estrecho a la derecha con brillo 2 muestra hora, AL, CD y SW. Se actualiza cada segundo sin parpadeo.'],
+      ['idle-more', 'Muchos timers · desbordamiento', 'Como máximo la hora y 3 líneas. Con más timers se ven los 2 primeros y «+N more». La lista completa está en el menú del sistema y en el móvil.'],
+      ['sw-pause', 'Cronómetro en pausa', 'Tap pausa o reanuda. En pausa aparece «||» delante. Formato HH:MM:SS, sin milisegundos.'],
+      ['sw-lap', 'Cronómetro · vuelta', 'Menú del sistema → Lap. La vuelta aparece unos 3 s debajo del bloque y después desaparece. La lista completa está en el móvil.'],
+      ['sysmenu', 'Menú del sistema (menuObject)', 'Se abre con el gesto corto + largo. Las opciones cambian según el estado: New countdown, New alarm, Lap, Cancel… (máximo 10). Lo dibuja el sistema, así que el aspecto es aproximado.'],
+      ['done-alarm', 'Alarma cumplida', 'Solo aquí la app se vuelve prominente: un marco centrado que parpadea (brillo 4↔1) y una barra ━ que crece. Tap descarta.'],
+      ['done-cd', 'Cuenta atrás terminada', 'Mismo aviso. Si terminan varios a la vez, salen en cola con «+N more».'],
+      ['pomo-break', 'Pomodoro · a descansar', 'Al acabar el trabajo, el descanso empieza solo y se avisa. Al acabar el descanso, aviso «FOCUS».'],
+      ['pomo-done', 'Pomodoro completado', 'Aviso final al terminar el último ciclo.'],
+      ['exit', 'Salir', 'Double tap en el menú inicial abre el diálogo de salida del sistema (shutDownPageContainer(1)). Al salir se paran todos los timers.'],
+    ];
+    return {
+      scenes: S.map((s, i) => ({ id: s[0], title: s[1], note: s[2], num: String(i + 1).padStart(2, '0'), map })),
+    };
+  }
+}
+</script>
+</body>
+</html>

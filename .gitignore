@@ -1,0 +1,6 @@
+.DS_Store
+.remember/
+node_modules/
+dist/
+*.ehpk
+sideload-qr.png

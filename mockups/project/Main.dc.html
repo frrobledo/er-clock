@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ER Clock · G2 prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FEF991}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: {{rootW}}px; height: {{rootH}}px; padding: {{rootPad}}px; box-sizing: border-box; background: {{rootBg}}; font-family: Inter, system-ui, sans-serif; color: #EDEDED; display: flex; flex-direction: column; gap: {{rootGap}}px">
+  <sc-if value="{{interactive}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">ER Clock · prototipo G2</h1>
+        <p style="margin: 0; font-size: 14px; color: #A3A3A3">Pantalla real 576×288 ampliada a 2×. Los botones de abajo hacen de anillo R1 / patilla.</p>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #A3A3A3; font-variant-numeric: tabular-nums">{{readout}}</p>
+    </div>
+  </sc-if>
+
+  <div style="width: {{frameW}}px; height: {{frameH}}px; position: relative; border-radius: {{frameR}}px; overflow: hidden; background: #000; box-shadow: {{frameShadow}}">
+    <div lang="en" style="position: absolute; left: 0; top: 0; width: 576px; height: 288px; background: #000; transform: {{scale}}; transform-origin: 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; line-height: 27px; font-weight: 400">
+      <sc-for list="{{containers}}" as="c" hint-placeholder-count="3">
+        <div style="position: absolute; box-sizing: border-box; overflow: hidden; left: {{c.x}}px; top: {{c.y}}px; width: {{c.w}}px; height: {{c.h}}px; padding: {{c.pad}}px; border: {{c.border}}; border-radius: {{c.br}}px; color: {{c.color}}; text-shadow: {{c.glow}}; outline: {{c.outline}}; outline-offset: -1px">
+          <sc-if value="{{c.isText}}" hint-placeholder-val="{{ true }}"><div style="white-space: pre-wrap; word-break: break-word; font-size: 20px; line-height: 27px; margin: 0">{{c.text}}</div></sc-if>
+          <sc-if value="{{c.isList}}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{c.items}}" as="it" hint-placeholder-count="4">
+              <div style="height: 40px; box-sizing: border-box; line-height: {{it.lh}}px; padding: 0 {{it.px}}px; border: {{it.border}}; border-radius: 6px">{{it.label}}</div>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{c.showTag}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; left: 0; top: 0; font: 600 9px/12px ui-monospace, Menlo, monospace; color: #111; background: rgba(255,159,64,0.9); padding: 0 3px; white-space: nowrap; text-shadow: none">{{c.tag}}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+      <sc-if value="{{ov.show}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 112px; top: 34px; width: 280px; box-sizing: border-box; padding: 8px; background: #000; border: 2px solid rgba(60,250,68,0.7); border-radius: 10px; color: #3CFA44; text-shadow: 0 0 6px rgba(60,250,68,0.45); outline: {{ov.outline}}">
+          <div style="padding: 0 12px; color: rgba(60,250,68,0.56)">{{ov.title}}</div>
+          <sc-for list="{{ov.items}}" as="it" hint-placeholder-count="4">
+            <div style="height: 40px; box-sizing: border-box; line-height: {{it.lh}}px; padding: 0 {{it.px}}px; border: {{it.border}}; border-radius: 6px; color: {{it.color}}">{{it.label}}</div>
+          </sc-for>
+          <sc-if value="{{ov.showTag}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; left: 0; top: -14px; font: 600 9px/12px ui-monospace, Menlo, monospace; color: #111; background: rgba(255,159,64,0.9); padding: 0 3px; white-space: nowrap; text-shadow: none">OS-rendered · menuObject / exit dialog</span>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{interactive}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <button type="button" onClick="{{up}}" style="height: 48px; padding: 0 18px; border-radius: 24px; border: 1px solid #3A3A3A; background: #1E1E1E; color: #EDEDED; font: 500 15px Inter, sans-serif; cursor: pointer">▲ Swipe up</button>
+      <button type="button" onClick="{{down}}" style="height: 48px; padding: 0 18px; border-radius: 24px; border: 1px solid #3A3A3A; background: #1E1E1E; color: #EDEDED; font: 500 15px Inter, sans-serif; cursor: pointer">▼ Swipe down</button>
+      <button type="button" onClick="{{tap}}" style="height: 48px; padding: 0 22px; border-radius: 24px; border: 0; background: #FEF991; color: #232323; font: 600 15px Inter, sans-serif; cursor: pointer">Tap</button>
+      <button type="button" onClick="{{dbl}}" style="height: 48px; padding: 0 18px; border-radius: 24px; border: 1px solid #3A3A3A; background: #1E1E1E; color: #EDEDED; font: 500 15px Inter, sans-serif; cursor: pointer">Double tap</button>
+      <button type="button" onClick="{{menu}}" style="height: 48px; padding: 0 18px; border-radius: 24px; border: 1px solid #3A3A3A; background: #1E1E1E; color: #EDEDED; font: 500 15px Inter, sans-serif; cursor: pointer">Menú del sistema (corta + larga)</button>
+      <span style="flex-grow: 1"></span>
+      <button type="button" onClick="{{speed}}" style="height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #3A3A3A; background: transparent; color: #EDEDED; font: 500 14px Inter, sans-serif; cursor: pointer">{{speedLabel}}</button>
+      <button type="button" onClick="{{map}}" style="height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #3A3A3A; background: transparent; color: #EDEDED; font: 500 14px Inter, sans-serif; cursor: pointer">{{mapLabel}}</button>
+      <button type="button" onClick="{{reset}}" style="height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #3A3A3A; background: transparent; color: #EDEDED; font: 500 14px Inter, sans-serif; cursor: pointer">Reiniciar</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; font-size: 14px; line-height: 21px; color: #C9C9C9">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #FEF991">Gestos</h2>
+        <p style="margin: 0"><b style="color: #fff">Swipe ▲▼</b>: cambia el valor o mueve la selección (horas 00–23 y min/seg 00–59 dan la vuelta).</p>
+        <p style="margin: 0"><b style="color: #fff">Tap</b>: siguiente paso · pausa/reanuda el cronómetro · descarta un aviso.</p>
+        <p style="margin: 0"><b style="color: #fff">Double tap</b>: paso anterior → menú inicial. En el menú inicial abre el diálogo de salida.</p>
+        <p style="margin: 0"><b style="color: #fff">Menú del sistema</b>: acciones de cada pantalla (New countdown, Lap, Cancel…).</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #FEF991">Límites del hardware</h2>
+        <p style="margin: 0">Una sola fuente (27 px por línea), sin tamaños ni alineación. El énfasis sale de bordes y brillo (<code>textColor</code> 0–4).</p>
+        <p style="margin: 0">La hora y los timers forman un bloque estrecho pegado a la derecha, con brillo 2.</p>
+        <p style="margin: 0">Las G2 no tienen altavoz ni vibración: la alarma solo es visual.</p>
+        <p style="margin: 0">Los timers viven en la app del móvil: siguen con el móvil bloqueado, pero se paran si cierras ER Clock.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #FEF991">Prueba</h2>
+        <p style="margin: 0">1. Countdown → pon 1 min → Start. Pon la velocidad a ×60 y espera el aviso.</p>
+        <p style="margin: 0">2. En la pantalla vacía, usa el menú del sistema → New countdown para tener dos en paralelo.</p>
+        <p style="margin: 0">3. Stopwatch → Tap pausa · menú → Lap.</p>
+        <p style="margin: 0">4. Activa el mapa de contenedores para ver los límites del SDK en cada pantalla.</p>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":null,"tsType":"string"},"showContainers":{"editor":"boolean","default":false},"$preview":{"width":1240,"height":1080}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this.props.scene) return;
+    this.last = Date.now();
+    this.iv = setInterval(() => {
+      const t = Date.now();
+      this.tick(t - this.last);
+      this.last = t;
+      this.forceUpdate();
+    }, 250);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+
+  // ---------- formatting ----------
+  p2(n) { return String(n).padStart(2, '0'); }
+  hms(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return this.p2(Math.floor(s / 3600)) + ':' + this.p2(Math.floor(s % 3600 / 60)) + ':' + this.p2(s % 60); }
+  left(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return s >= 3600 ? this.hms(s * 1000) : this.p2(Math.floor(s / 60)) + ':' + this.p2(s % 60); }
+  hm(t) { const d = new Date(t); return this.p2(d.getHours()) + ':' + this.p2(d.getMinutes()); }
+  // Glyph widths from @evenrealities/pretext (firmware LVGL font). No text-align on G2, so centring = leading spaces.
+  tw(s) {
+    let w = 0;
+    for (const ch of s) {
+      if (ch === '1') w += 8; else if (ch >= '0' && ch <= '9') w += 12; else if (ch === ':') w += 4;
+      else if (ch === ' ' || ch === '·') w += 5; else if ('▲▼━─●○■'.includes(ch)) w += 20;
+      else if (ch >= 'A' && ch <= 'Z') w += 12; else w += 10;
+    }
+    return w;
+  }
+  center(s, inner) { return ' '.repeat(Math.max(0, Math.round((inner - this.tw(s)) / 10))) + s; }
+  right(s, inner) { return ' '.repeat(Math.max(0, Math.floor((inner - this.tw(s)) / 5))) + s; }
+
+  // ---------- model ----------
+  fresh(now) {
+    return { now, speed: 1, screen: 'root', rootIdx: 0, picker: null, alarms: [], cds: [], sw: null, pomo: null, done: [], lap: null, sys: null, exit: null, closed: false, map: false, anim: 0, id: 1 };
+  }
+  sceneModel(sc) {
+    const d0 = new Date(); d0.setHours(21, 57, 0, 0);
+    const now = d0.getTime();
+    const m = this.fresh(now);
+    m.anim = 5;
+    const at = (h, mi) => { const d = new Date(now); d.setHours(h, mi, 0, 0); let t = d.getTime(); if (t <= now) t += 86400000; return t; };
+    const AL = () => ({ id: m.id++, at: at(7, 30) });
+    const CD = (l, tot) => ({ id: m.id++, end: now + l * 1000, total: tot * 1000 });
+    const SW = (sec, running) => ({ running, start: now, acc: sec * 1000, laps: [], lastLap: 0 });
+    const PO = (phase, l, cycle) => ({ work: 25, brk: 5, cycles: 4, cycle, phase, end: now + l * 1000 });
+    const pick = (kind, step, vals) => { m.screen = 'picker'; m.picker = { kind, step, vals, back: 'root' }; };
+    const idle = () => { m.screen = 'idle'; m.alarms = [AL()]; m.cds = [CD(252, 600)]; m.sw = SW(723, true); };
+    switch (sc) {
+      case 'root': m.alarms = [AL()]; m.cds = [CD(252, 600)]; break;
+      case 'alarm-h': pick('alarm', 0, [7, 30]); break;
+      case 'alarm-m': pick('alarm', 1, [7, 30]); break;
+      case 'alarm-go': pick('alarm', 2, [7, 30]); break;
+      case 'cd-s': pick('countdown', 2, [0, 10, 0]); m.alarms = [AL()]; break;
+      case 'pomo-w': pick('pomodoro', 0, [25, 5, 4]); m.alarms = [AL()]; break;
+      case 'idle': idle(); break;
+      case 'idle-more': idle(); m.cds.push(CD(1490, 1800)); m.pomo = PO('W', 1100, 2); break;
+      case 'sw-pause': m.screen = 'idle'; m.alarms = [AL()]; m.sw = SW(723, false); break;
+      case 'sw-lap': m.screen = 'idle'; m.alarms = [AL()]; m.sw = SW(723, true); m.lap = { text: 'Lap 3  00:04:08', until: Infinity }; break;
+      case 'sysmenu': idle(); m.sys = { title: 'ER Clock', items: this.menuItems(m), idx: 2 }; break;
+      case 'done-alarm': m.screen = 'idle'; m.cds = [CD(252, 600)]; m.done = [{ title: 'ALARM', sub: '07:30' }]; break;
+      case 'done-cd': m.screen = 'idle'; m.alarms = [AL()]; m.done = [{ title: "TIME'S UP", sub: 'Countdown 10:00' }]; break;
+      case 'pomo-break': m.screen = 'idle'; m.pomo = PO('B', 300, 2); m.done = [{ title: 'BREAK', sub: '5 min · cycle 2/4 done' }]; break;
+      case 'pomo-done': m.screen = 'idle'; m.done = [{ title: 'ALL DONE', sub: 'Pomodoro · 4 cycles' }]; break;
+      case 'exit': m.exit = { idx: 0 }; break;
+    }
+    return m;
+  }
+  swEl(m) { const s = m.sw; return s.acc + (s.running ? m.now - s.start : 0); }
+
+  tick(dt) {
+    const m = this.m;
+    if (!m || m.closed) return;
+    m.now += dt * m.speed;
+    m.anim++;
+    const now = m.now;
+    m.alarms = m.alarms.filter(a => { if (a.at <= now) { m.done.push({ title: 'ALARM', sub: this.hm(a.at) }); return false; } return true; });
+    m.cds = m.cds.filter(c => { if (c.end <= now) { m.done.push({ title: "TIME'S UP", sub: 'Countdown ' + this.left(c.total) }); return false; } return true; });
+    const p = m.pomo;
+    if (p && p.end <= now) {
+      if (p.phase === 'W' && p.cycle >= p.cycles) { m.done.push({ title: 'ALL DONE', sub: 'Pomodoro · ' + p.cycles + ' cycles' }); m.pomo = null; }
+      else if (p.phase === 'W') { p.phase = 'B'; p.end = now + p.brk * 60000; m.done.push({ title: 'BREAK', sub: p.brk + ' min · cycle ' + p.cycle + '/' + p.cycles + ' done' }); }
+      else { p.cycle++; p.phase = 'W'; p.end = now + p.work * 60000; m.done.push({ title: 'FOCUS', sub: p.work + ' min · cycle ' + p.cycle + '/' + p.cycles }); }
+    }
+    if (m.lap && Date.now() > m.lap.until) m.lap = null;
+  }
+
+  // ---------- pickers ----------
+  fields(kind) {
+    if (kind === 'alarm') return [{ lab: 'hour', min: 0, max: 23 }, { lab: 'min', min: 0, max: 59 }];
+    if (kind === 'countdown') return [{ lab: 'hours', min: 0, max: 23 }, { lab: 'min', min: 0, max: 59 }, { lab: 'sec', min: 0, max: 59 }];
+    return [{ lab: 'work min', min: 1, max: 90 }, { lab: 'break min', min: 1, max: 30 }, { lab: 'cycles', min: 1, max: 12 }];
+  }
+  openPicker(kind, back) {
+    const m = this.m;
+    const t = new Date(Math.ceil((m.now + 60000) / 300000) * 300000);
+    const vals = kind === 'alarm' ? [t.getHours(), t.getMinutes()] : kind === 'countdown' ? [0, 5, 0] : [25, 5, 4];
+    m.picker = { kind, step: 0, vals, back };
+    m.screen = 'picker';
+  }
+  startPicker() {
+    const m = this.m, p = m.picker, v = p.vals;
+    if (p.kind === 'alarm') {
+      const d = new Date(m.now); d.setHours(v[0], v[1], 0, 0);
+      let t = d.getTime(); if (t <= m.now) t += 86400000;
+      m.alarms.push({ id: m.id++, at: t });
+    } else if (p.kind === 'countdown') {
+      const tot = (v[0] * 3600 + v[1] * 60 + v[2]) * 1000;
+      if (!tot) return;
+      m.cds.push({ id: m.id++, end: m.now + tot, total: tot });
+      m.cds.sort((a, b) => a.end - b.end);
+    } else {
+      m.pomo = { work: v[0], brk: v[1], cycles: v[2], cycle: 1, phase: 'W', end: m.now + v[0] * 60000 };
+    }
+    m.picker = null;
+    m.screen = 'idle';
+  }
+
+  // ---------- contextual menu (SDK 0.0.16 menuObject, max 10 items) ----------
+  menuItems(m) {
+    const it = [
+      { label: 'New countdown', act: () => this.openPicker('countdown', 'idle') },
+      { label: 'New alarm', act: () => this.openPicker('alarm', 'idle') },
+    ];
+    if (m.sw) {
+      it.push({ label: 'Lap', act: () => this.lap() });
+      it.push({ label: 'Reset stopwatch', act: () => { const s = this.m.sw; s.acc = 0; s.start = this.m.now; s.laps = []; s.lastLap = 0; } });
+      it.push({ label: 'Stop stopwatch', act: () => { this.m.sw = null; } });
+    } else {
+      it.push({ label: 'Start stopwatch', act: () => this.newSw() });
+    }
+    m.alarms.forEach(a => it.push({ label: 'Cancel alarm ' + this.hm(a.at), act: () => { this.m.alarms = this.m.alarms.filter(x => x.id !== a.id); } }));
+    m.cds.forEach(c => it.push({ label: 'Cancel ' + this.left(c.total) + ' countdown', act: () => { this.m.cds = this.m.cds.filter(x => x.id !== c.id); } }));
+    if (m.pomo) {
+      it.push({ label: 'Skip pomodoro phase', act: () => { this.m.pomo.end = this.m.now; } });
+      it.push({ label: 'Stop pomodoro', act: () => { this.m.pomo = null; } });
+    }
+    return it.slice(0, 10);
+  }
+  newSw() { this.m.sw = { running: true, start: this.m.now, acc: 0, laps: [], lastLap: 0 }; }
+  lap() {
+    const m = this.m, s = m.sw, el = this.swEl(m), lt = el - s.lastLap;
+    s.lastLap = el; s.laps.push(lt);
+    m.lap = { text: 'Lap ' + s.laps.length + '  ' + this.hms(lt), until: Date.now() + 3000 };
+  }
+
+  // ---------- input ----------
+  gesture(g) {
+    const m = this.m;
+    if (m.closed) { if (g === 'tap') this.m = this.fresh(Date.now()); return; }
+    if (m.done.length) { if (g === 'tap' || g === 'double') m.done.shift(); return; }
+    if (m.exit) {
+      if (g === 'up' || g === 'down') m.exit.idx = 1 - m.exit.idx;
+      else if (g === 'tap') { if (m.exit.idx === 1) m.closed = true; m.exit = null; }
+      else if (g === 'double') m.exit = null;
+      return;
+    }
+    if (m.sys) {
+      const n = m.sys.items.length;
+      if (g === 'up') m.sys.idx = (m.sys.idx - 1 + n) % n;
+      else if (g === 'down') m.sys.idx = (m.sys.idx + 1) % n;
+      else if (g === 'tap') { const it = m.sys.items[m.sys.idx]; m.sys = null; it.act(); }
+      else m.sys = null;
+      return;
+    }
+    if (g === 'menu') {
+      m.sys = m.screen === 'idle'
+        ? { title: 'ER Clock', items: this.menuItems(m), idx: 0 }
+        : { title: 'System (default menu)', items: [{ label: 'Brightness', act: () => {} }, { label: 'Close app', act: () => { this.m.exit = { idx: 0 }; } }], idx: 0 };
+      return;
+    }
+    if (m.screen === 'root') {
+      if (g === 'up') m.rootIdx = Math.max(0, m.rootIdx - 1);
+      else if (g === 'down') m.rootIdx = Math.min(3, m.rootIdx + 1);
+      else if (g === 'double') m.exit = { idx: 0 };
+      else if (g === 'tap') {
+        const k = m.rootIdx;
+        if (k === 0) this.openPicker('alarm', 'root');
+        else if (k === 1) { if (!m.sw) this.newSw(); m.screen = 'idle'; }
+        else if (k === 2) this.openPicker('countdown', 'root');
+        else this.openPicker('pomodoro', 'root');
+      }
+      return;
+    }
+    if (m.screen === 'picker') {
+      const p = m.picker, F = this.fields(p.kind);
+      if (p.step < F.length && (g === 'up' || g === 'down')) {
+        const f = F[p.step], span = f.max - f.min + 1;
+        p.vals[p.step] = f.min + ((p.vals[p.step] - f.min + (g === 'up' ? 1 : -1) + span) % span);
+      } else if (g === 'tap') {
+        if (p.step === F.length) this.startPicker(); else p.step++;
+      } else if (g === 'double') {
+        if (p.step === 0) { m.screen = p.back; m.picker = null; } else p.step--;
+      }
+      return;
+    }
+    if (m.screen === 'idle') {
+      if (g === 'tap' && m.sw) {
+        const s = m.sw;
+        if (s.running) { s.acc += m.now - s.start; s.running = false; } else { s.start = m.now; s.running = true; }
+      } else if (g === 'double') m.screen = 'root';
+    }
+  }
+
+  // ---------- containers per screen ----------
+  mk(o) { return Object.assign({ kind: 'text', level: 4, bw: 0, bc: 0, br: 0, pad: 0, cap: false, text: '' }, o); }
+  status(m) {
+    const T = [];
+    m.alarms.forEach(a => T.push('AL ' + this.hm(a.at)));
+    m.cds.forEach(c => T.push('CD ' + this.left(c.end - m.now)));
+    if (m.sw) T.push('SW ' + (m.sw.running ? '' : '|| ') + this.hms(this.swEl(m)));
+    if (m.pomo) T.push('PO ' + m.pomo.phase + ' ' + this.left(m.pomo.end - m.now) + ' ' + m.pomo.cycle + '/' + m.pomo.cycles);
+    const L = [this.hm(m.now)].concat(T.length > 3 ? [T[0], T[1], '+' + (T.length - 2) + ' more'] : T);
+    return this.mk({ id: 2, name: 'status', x: 416, y: 0, w: 160, h: L.length * 27 + 8, pad: 4, level: 2, text: L.map(s => this.right(s, 152)).join('\n') });
+  }
+  build(m) {
+    if (m.closed) {
+      return [this.mk({ id: 1, name: 'closed', x: 0, y: 0, w: 576, h: 288, pad: 16, level: 1, cap: true, text: '\n\n\n' + this.center('ER Clock closed - timers stopped', 544) + '\n' + this.center('tap to relaunch', 544) })];
+    }
+    const st = this.status(m);
+    if (m.done.length) {
+      const d = m.done[0], inner = 270, k = (m.anim % 8) + 1, on = Math.floor(m.anim / 2) % 2 === 0;
+      const text = ['', this.center(d.title.split('').join(' '), inner), this.center(d.sub, inner), this.center('━'.repeat(k), inner), '',
+        this.center(m.done.length > 1 ? 'tap to dismiss  ·  +' + (m.done.length - 1) + ' more' : 'tap to dismiss', inner)].join('\n');
+      return [this.mk({ id: 1, name: 'alert', x: 100, y: 46, w: 300, h: 196, bw: 3, bc: on ? 15 : 6, br: 10, pad: 12, level: on ? 4 : 1, cap: true, text }), st];
+    }
+    if (m.screen === 'root') {
+      return [
+        this.mk({ id: 3, name: 'title', x: 24, y: 4, w: 200, h: 35, pad: 4, level: 2, text: 'ER CLOCK' }),
+        this.mk({ id: 1, name: 'mainMenu', kind: 'list', x: 24, y: 44, w: 300, h: 168, cap: true, items: ['Alarm', 'Stopwatch', 'Countdown', 'Pomodoro'], sel: m.rootIdx }),
+        st,
+      ];
+    }
+    if (m.screen === 'picker') {
+      const p = m.picker, F = this.fields(p.kind), n = F.length, pomo = p.kind === 'pomodoro';
+      const fw = pomo ? 120 : 104, gap = pomo ? 20 : 24, W = n * fw + (n - 1) * gap, x0 = Math.round((576 - W) / 2), y = 54;
+      const onGo = p.step === n;
+      const title = { alarm: 'ALARM', countdown: 'COUNTDOWN', pomodoro: 'POMODORO' }[p.kind] + '  ·  ' + (onGo ? 'ready' : 'set ' + F[p.step].lab);
+      const hint = onGo ? 'tap to start   ·   2× tap back' : 'swipe ±   ·   tap next   ·   2× tap back';
+      const cs = [this.mk({ id: 1, name: 'frame', x: 0, y: 0, w: 576, h: 288, pad: 8, level: 3, cap: true, text: title + '\n'.repeat(9) + hint })];
+      F.forEach((f, i) => {
+        const on = i === p.step, val = pomo ? String(p.vals[i]) : this.p2(p.vals[i]);
+        const lines = [f.lab, on ? '▲' : '', val, on ? '▼' : ''].map(s => s ? this.center(s, fw - 16) : '');
+        cs.push(this.mk({ id: 10 + i, name: 'field_' + f.lab.split(' ')[0], x: x0 + i * (fw + gap), y, w: fw, h: 124, pad: 6, bw: on ? 2 : 1, bc: on ? 15 : 4, br: 8, level: on ? 4 : 2, text: lines.join('\n') }));
+        if (i < n - 1 && !pomo) cs.push(this.mk({ id: 20 + i, name: 'colon' + i, x: x0 + i * (fw + gap) + fw + Math.round((gap - 4) / 2), y: y + 62, w: 12, h: 27, level: 2, text: ':' }));
+      });
+      const zero = p.kind === 'countdown' && !(p.vals[0] || p.vals[1] || p.vals[2]);
+      cs.push(this.mk({ id: 30, name: 'start', x: 228, y: 196, w: 120, h: 44, pad: 6, bw: onGo ? 2 : 1, bc: onGo ? 15 : 3, br: 8, level: onGo ? 4 : 1, text: this.center(zero ? 'set a time' : 'Start', 104) }));
+      cs.push(st);
+      return cs;
+    }
+    const cs = [this.mk({ id: 1, name: 'eventLayer', x: 0, y: 0, w: 576, h: 288, cap: true, text: ' ' }), st];
+    if (m.lap) cs.push(this.mk({ id: 3, name: 'lapFlash', x: 416, y: st.h + 2, w: 160, h: 35, pad: 4, level: 4, text: this.right(m.lap.text, 152) }));
+    return cs;
+  }
+
+  // ---------- view ----------
+  view(c, showMap) {
+    const G = '60,250,68', a = [0.16, 0.36, 0.56, 0.78, 1][c.level];
+    const items = (c.items || []).map((label, i) => {
+      const sel = i === c.sel;
+      return { label, lh: sel ? 36 : 40, px: sel ? 10 : 12, border: sel ? '2px solid rgba(' + G + ',1)' : '0 solid transparent' };
+    });
+    return {
+      x: c.x, y: c.y, w: c.w, h: c.h, pad: c.pad, br: c.br, text: c.text, items,
+      isText: c.kind === 'text', isList: c.kind === 'list',
+      border: c.bw ? c.bw + 'px solid rgba(' + G + ',' + (c.bc / 15).toFixed(2) + ')' : '0 solid transparent',
+      color: 'rgba(' + G + ',' + a + ')',
+      glow: '0 0 6px rgba(' + G + ',' + (a * 0.45).toFixed(2) + ')',
+      outline: showMap ? '1px dashed #FF9F40' : '0 solid transparent',
+      showTag: showMap,
+      tag: '#' + c.id + ' ' + c.name + ' · ' + c.kind + (c.cap ? ' · capture' : '') + (c.level !== 4 ? ' · tc' + c.level : ''),
+    };
+  }
+  overlay(m, showMap) {
+    const o = m.exit ? { title: 'Exit ER Clock?', items: [{ label: 'Cancel' }, { label: 'Exit' }], idx: m.exit.idx } : m.sys;
+    if (!o) return { show: false, items: [] };
+    // Only 5 rows of 40 px fit under the title: show a window that follows the selection.
+    const n = o.items.length, start = Math.max(0, Math.min(o.idx - 2, n - 5));
+    return {
+      show: true, title: o.title + (n > 5 ? '   ' + (o.idx + 1) + '/' + n : ''), showTag: showMap, outline: showMap ? '1px dashed #FF9F40' : '0 solid transparent',
+      items: o.items.map((it, i) => ({ it, i })).slice(start, start + 5).map(({ it, i }) => ({ label: it.label, lh: i === o.idx ? 36 : 40, px: i === o.idx ? 10 : 12, border: i === o.idx ? '2px solid #3CFA44' : '0 solid transparent', color: '#3CFA44' })),
+    };
+  }
+
+  renderVals() {
+    const scene = this.props.scene;
+    if (!this.m) this.m = scene ? this.sceneModel(scene) : this.fresh(Date.now());
+    const m = this.m, interactive = !scene;
+    const showMap = interactive ? m.map : !!this.props.showContainers;
+    const raw = this.build(m);
+    const nList = raw.filter(c => c.kind === 'list').length, cap = raw.find(c => c.cap);
+    const menuTxt = m.screen === 'idle' && !m.closed && !m.done.length ? this.menuItems(m).length + ' menuObject items' : 'default system menu';
+    const act = fn => () => { fn(); this.forceUpdate(); };
+    return {
+      interactive,
+      rootGap: interactive ? 20 : 0,
+      rootW: interactive ? 1240 : 576, rootH: interactive ? 1080 : 288, rootPad: interactive ? 40 : 0, rootBg: interactive ? '#0F0F0F' : '#000',
+      frameW: interactive ? 1152 : 576, frameH: interactive ? 576 : 288, frameR: interactive ? 18 : 0,
+      frameShadow: interactive ? '0 0 0 10px #1C1C1C, 0 0 0 11px #2E2E2E' : 'none',
+      scale: interactive ? 'scale(2)' : 'none',
+      containers: raw.map(c => this.view(c, showMap)),
+      ov: this.overlay(m, showMap),
+      readout: raw.length + '/12 containers · ' + raw.length + ' text/list (' + nList + ' list) · capture: ' + (cap ? cap.name : '—') + ' · ' + menuTxt,
+      speedLabel: 'Velocidad ×' + m.speed,
+      mapLabel: m.map ? 'Ocultar mapa' : 'Mapa de contenedores',
+      up: act(() => this.gesture('up')),
+      down: act(() => this.gesture('down')),
+      tap: act(() => this.gesture('tap')),
+      dbl: act(() => this.gesture('double')),
+      menu: act(() => this.gesture('menu')),
+      speed: act(() => { m.speed = m.speed === 1 ? 60 : 1; }),
+      map: act(() => { m.map = !m.map; }),
+      reset: act(() => { this.m = this.fresh(Date.now()); }),
+    };
+  }
+}
+</script>
+</body>
+</html>

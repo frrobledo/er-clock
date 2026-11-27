@@ -1,0 +1,20 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-27T21:15:00Z" },
+  "title": "ER Clock Mockups",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1240, "h": 1080, "title": "Glasses · interactive prototype", "is_interactive": true },
+    "PhoneActive.dc.html": { "x": 1320, "y": 0, "w": 390, "h": 1100, "title": "Phone · Active" },
+    "PhoneSettings.dc.html": { "x": 1790, "y": 0, "w": 390, "h": 1100, "title": "Phone · Settings" },
+    "PhoneDark.dc.html": { "x": 2260, "y": 0, "w": 860, "h": 1100, "title": "Phone · dark theme" },
+    "Storyboard.dc.html": { "x": 0, "y": 1500, "w": 1904, "h": 2760, "title": "Glasses · every screen" }
+  },
+  "order": ["Main.dc.html", "PhoneActive.dc.html", "PhoneSettings.dc.html", "PhoneDark.dc.html", "Storyboard.dc.html"],
+  "notes": {
+    "row1": { "x": 0, "y": -300, "text": "ER Clock · G2 glasses prototype + phone companion", "kind": "title1", "maxW": 3120 },
+    "row2": { "x": 0, "y": 1220, "text": "Storyboard · every glasses screen", "kind": "title1", "maxW": 1904 }
+  },
+  "designSystems": []
+}

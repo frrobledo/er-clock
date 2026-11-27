@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ER Clock phone · Active</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:0.8}
+</style>
+</helmet>
+<div style="width: 390px; height: 1100px; box-sizing: border-box; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px; background: {{t.bg}}; color: {{t.text}}; font-family: Inter, system-ui, sans-serif; letter-spacing: -0.01em">
+  <div style="display: flex; justify-content: space-between; align-items: center; height: 44px">
+    <span style="font-size: 18px; font-weight: 500">ER Clock</span>
+    <span style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{t.input}}; font-size: 13px; color: {{t.dim}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{t.text}}"></span>G2 connected</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px">
+    <h1 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">Active</h1>
+    <p style="margin: 0; font-size: 13px; color: {{t.dim}}; letter-spacing: 0">4 timers running · set them from your glasses or ring</p>
+  </div>
+
+  <section style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 16px; background: {{t.surface}}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.dim}}">Alarm</span>
+      <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">07:30</span>
+      <span style="font-size: 13px; color: {{t.dim}}; letter-spacing: 0">Rings in 9 h 33 min · visual only</span>
+    </div>
+    <button type="button" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 15px Inter, sans-serif">Cancel</button>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: {{t.surface}}">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.dim}}">Countdown</span>
+        <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">04:12</span>
+      </div>
+      <button type="button" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 15px Inter, sans-serif">Cancel</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="height: 6px; border-radius: 3px; background: {{t.input}}; overflow: hidden"><div style="width: 58%; height: 6px; border-radius: 3px; background: {{t.bar}}"></div></div>
+      <span style="font-size: 13px; color: {{t.dim}}; letter-spacing: 0; font-variant-numeric: tabular-nums">5:48 of 10:00 elapsed</span>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: {{t.surface}}">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.dim}}">Stopwatch · running</span>
+      <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">00:12:03</span>
+    </div>
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 15px; font-variant-numeric: tabular-nums">
+      <li style="display: flex; justify-content: space-between; height: 32px; align-items: center; border-top: 1px solid {{t.line}}"><span style="color: {{t.dim}}">Lap 3</span><span>00:04:08</span></li>
+      <li style="display: flex; justify-content: space-between; height: 32px; align-items: center; border-top: 1px solid {{t.line}}"><span style="color: {{t.dim}}">Lap 2</span><span>00:03:55</span></li>
+      <li style="display: flex; justify-content: space-between; height: 32px; align-items: center; border-top: 1px solid {{t.line}}"><span style="color: {{t.dim}}">Lap 1</span><span>00:04:00</span></li>
+    </ol>
+    <div style="display: flex; gap: 8px">
+      <button type="button" style="flex-grow: 1; height: 44px; border-radius: 22px; border: 0; background: #FEF991; color: #232323; font: 600 15px Inter, sans-serif">Pause</button>
+      <button type="button" style="flex-grow: 1; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 15px Inter, sans-serif">Lap</button>
+      <button type="button" style="flex-grow: 1; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 15px Inter, sans-serif">Reset</button>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: {{t.surface}}">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.dim}}">Pomodoro · focus</span>
+        <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">18:20</span>
+      </div>
+      <div style="display: flex; gap: 6px" role="img" aria-label="Cycle 2 of 4">
+        <span style="width: 12px; height: 12px; border-radius: 6px; background: {{t.text}}"></span>
+        <span style="width: 12px; height: 12px; border-radius: 6px; background: {{t.text}}"></span>
+        <span style="width: 12px; height: 12px; border-radius: 6px; box-sizing: border-box; border: 2px solid {{t.dim}}"></span>
+        <span style="width: 12px; height: 12px; border-radius: 6px; box-sizing: border-box; border: 2px solid {{t.dim}}"></span>
+      </div>
+    </div>
+    <span style="font-size: 13px; color: {{t.dim}}; letter-spacing: 0">Cycle 2 of 4 · 25 min work / 5 min break</span>
+    <div style="display: flex; gap: 8px">
+      <button type="button" style="flex-grow: 1; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 15px Inter, sans-serif">Skip phase</button>
+      <button type="button" style="flex-grow: 1; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: 500 15px Inter, sans-serif">Stop</button>
+    </div>
+  </section>
+
+  <nav style="margin-top: auto; display: flex; height: 76px; border-top: 1px solid {{t.line}}; margin-left: -20px; margin-right: -20px; background: {{t.bg}}">
+    <a href="PhoneActive.dc.html" aria-current="page" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 600; color: {{t.text}}">Active</a>
+    <a href="PhoneSettings.dc.html" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 500; color: {{t.dim}}">Settings</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = !!this.props.dark;
+    // Even app tokens (design-guidelines). Light secondary text darkened from #7B7B7B to #636363 to pass 4.5:1 on #EEEEEE.
+    const t = dark
+      ? { bg: '#111111', surface: '#1A1A1A', text: '#FFFFFF', dim: '#8A8A8A', input: 'rgba(255,255,255,0.08)', line: 'rgba(255,255,255,0.16)', bar: '#FEF991' }
+      : { bg: '#FFFFFF', surface: '#EEEEEE', text: '#232323', dim: '#636363', input: 'rgba(35,35,35,0.08)', line: 'rgba(35,35,35,0.16)', bar: '#232323' };
+    return { t };
+  }
+}
+</script>
+</body>
+</html>
