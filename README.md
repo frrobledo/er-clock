@@ -55,13 +55,6 @@ Package and upload with `npm run build && npx evenhub pack app.json dist -o er-c
 | `app/src/main.ts` | Wiring: SDK events, the 500 ms tick, `localStorage` persistence. |
 | `mockups/` | Design-canvas mockups and an interactive prototype of every screen. |
 
-### Things learned about the G2 (SDK 0.0.16)
-
-- The firmware has one font and no alignment. Centring and right-alignment are done with leading spaces, measured with [`@evenrealities/pretext`](https://www.npmjs.com/package/@evenrealities/pretext).
-- The text container that captures events scrolls its own content on every swipe, and shows a scrollbar if the content overflows. Give gestures to an empty full-screen layer (`content: ' '`) and put visible text in non-capturing containers.
-- `menuObject` on create/rebuild adds up to 10 items to the system menu. Clicks arrive as `menuItemClickEvent.itemID`.
-- `FOREGROUND_ENTER` / `FOREGROUND_EXIT` also fire when the system menu opens and closes. Don't force a rebuild on them.
-- A WebView reload keeps the glasses page alive, so `createStartUpPageContainer` gets refused. Fall back to `rebuildPageContainer`.
 
 ## License
 
