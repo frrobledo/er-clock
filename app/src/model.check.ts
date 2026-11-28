@@ -24,7 +24,7 @@ gesture(m, 'tap'); for (let i = 0; i < 4; i++) gesture(m, 'down') // 5 -> 1 min
 assert.equal(m.picker!.vals[1], 1)
 gesture(m, 'tap'); gesture(m, 'tap'); limits('cd start'); gesture(m, 'tap')
 assert.equal(m.screen, 'idle'); assert.equal(m.cds.length, 1); limits('idle')
-menuItems(m)[0].act(); gesture(m, 'tap'); gesture(m, 'tap'); gesture(m, 'tap'); gesture(m, 'tap')
+menuItems(m).find(i => i.label === 'New countdown')!.act(); gesture(m, 'tap'); gesture(m, 'tap'); gesture(m, 'tap'); gesture(m, 'tap')
 assert.equal(m.cds.length, 2)
 tick(m, t0 + 61000); assert.equal(m.done.length, 1); limits('alert'); gesture(m, 'tap'); assert.equal(m.done.length, 0)
 tick(m, t0 + 301000); assert.equal(m.cds.length, 0); gesture(m, 'tap')
@@ -48,6 +48,19 @@ menuItems(m).find(i => i.label === 'Lap')!.act(); assert.equal(m.sw!.laps.length
 gesture(m, 'double'); selectRoot(m, 3); assert.deepEqual(m.picker!.vals, [25, 5, 4]); limits('pomo picker')
 for (let i = 0; i < 4; i++) gesture(m, 'tap')
 assert.equal(m.pomo!.phase, 'W'); tick(m, m.pomo!.end); assert.equal(m.pomo!.phase, 'B'); assert.equal(m.done.at(-1)!.title, 'BREAK')
+
+// every open timer can be stopped from the system menu on any screen, and the stops come first
+{
+  const s = fresh(t0)
+  s.alarms = [{ id: 1, at: t0 + 3600000 }]; s.cds = [{ id: 2, end: t0 + 60000, total: 600000 }]
+  s.pomo = { work: 25, brk: 5, cycles: 4, cycle: 1, phase: 'W', end: t0 + 60000 }; s.sw = { running: true, start: t0, acc: 0, laps: [], lastLap: 0 }
+  for (const screen of ['root', 'picker', 'idle'] as const) {
+    s.screen = screen; if (screen === 'picker') s.picker = { kind: 'alarm', step: 0, vals: [7, 30], back: 'root' }
+    assert.deepEqual(menuItems(s).slice(0, 4).map(i => i.label.split(' ').slice(0, 2).join(' ')),
+      ['Stop alarm', 'Stop countdown', 'Stop pomodoro', 'Stop stopwatch'], screen + ': stops first')
+  }
+  menuItems(s).find(i => i.label === 'Stop pomodoro')!.act(); assert.equal(s.pomo, null)
+}
 
 // invert swipe calibration
 m.done = []; gesture(m, 'double'); m.settings.invertSwipe = true; selectRoot(m, 2); gesture(m, 'tap'); gesture(m, 'up'); assert.equal(m.picker!.vals[1], 4)

@@ -17,7 +17,7 @@ Other Even Hub timer apps make you type the exact time or duration on the phone.
 | Swipe ▲ / ▼ | change the value (wraps around) | — | — |
 | Tap | next field → Start | pause / resume the stopwatch | dismiss |
 | Double tap | previous field → main menu | main menu | dismiss |
-| System menu (short + long press) | — | New countdown, New alarm, Lap, Reset/Stop stopwatch, Cancel…, Skip/Stop pomodoro | — |
+| System menu (short + long press) | Stop … any open timer | Stop … any open timer, then Lap, Reset stopwatch, Skip pomodoro phase, New countdown, New alarm | Stop … any open timer |
 
 - **Alarm**: HH:MM in 24 h format.
 - **Countdown**: H / M / S. Several can run in parallel. Add more from the system menu.

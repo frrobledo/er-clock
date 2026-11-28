@@ -124,22 +124,25 @@ export function cancelCountdown(m: Model, id: number) { m.cds = m.cds.filter(c =
 export function skipPhase(m: Model) { if (m.pomo) { m.pomo.end = m.now; tick(m, m.now) } }
 export function stopPomodoro(m: Model) { m.pomo = null }
 
-/** Contextual menu (SDK menuObject, max 10 items). Only on the idle screen. */
+/**
+ * Contextual menu (SDK menuObject, max 10 items), on every screen.
+ * First a "Stop …" entry per open timer, so anything running can always be closed;
+ * then, on the running screen only, the lap/skip/new actions.
+ * Labels must not change every second (a new label = page rebuild), so they show the set time, not the remaining one.
+ */
 export function menuItems(m: Model): MenuItem[] {
-  if (m.screen !== 'idle' || m.done.length) return []
-  const it: MenuItem[] = [
-    { label: 'New countdown', act: () => openPicker(m, 'countdown', 'idle') },
-    { label: 'New alarm', act: () => openPicker(m, 'alarm', 'idle') },
-  ]
-  if (m.sw) {
-    it.push({ label: 'Lap', act: () => lap(m) }, { label: 'Reset stopwatch', act: () => resetStopwatch(m) }, { label: 'Stop stopwatch', act: () => stopStopwatch(m) })
-  } else {
-    it.push({ label: 'Start stopwatch', act: () => startStopwatch(m) })
+  const it: MenuItem[] = []
+  m.alarms.forEach(a => it.push({ label: 'Stop alarm ' + hm(a.at), act: () => cancelAlarm(m, a.id) }))
+  m.cds.forEach(c => it.push({ label: 'Stop countdown ' + left(c.total), act: () => cancelCountdown(m, c.id) }))
+  if (m.pomo) it.push({ label: 'Stop pomodoro', act: () => stopPomodoro(m) })
+  if (m.sw) it.push({ label: 'Stop stopwatch', act: () => stopStopwatch(m) })
+  if (m.screen === 'idle' && !m.done.length) {
+    if (m.sw) it.push({ label: 'Lap', act: () => lap(m) }, { label: 'Reset stopwatch', act: () => resetStopwatch(m) })
+    if (m.pomo) it.push({ label: 'Skip pomodoro phase', act: () => skipPhase(m) })
+    it.push({ label: 'New countdown', act: () => openPicker(m, 'countdown', 'idle') }, { label: 'New alarm', act: () => openPicker(m, 'alarm', 'idle') })
+    if (!m.sw) it.push({ label: 'Start stopwatch', act: () => startStopwatch(m) })
   }
-  m.alarms.forEach(a => it.push({ label: 'Cancel alarm ' + hm(a.at), act: () => cancelAlarm(m, a.id) }))
-  m.cds.forEach(c => it.push({ label: 'Cancel ' + left(c.total) + ' countdown', act: () => cancelCountdown(m, c.id) }))
-  if (m.pomo) it.push({ label: 'Skip pomodoro phase', act: () => skipPhase(m) }, { label: 'Stop pomodoro', act: () => stopPomodoro(m) })
-  return it.slice(0, 10) // ponytail: firmware cap; with many timers the last cancels only exist on the phone
+  return it.slice(0, 10) // ponytail: firmware cap; past 10 open timers the extra ones can only be stopped from the phone
 }
 
 // ---------- input ----------
